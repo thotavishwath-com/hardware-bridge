@@ -1,0 +1,27 @@
+const int indicatorPin = 13;
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(indicatorPin, OUTPUT);
+  digitalWrite(indicatorPin, LOW);
+  delay(500);
+  Serial.println("SYSTEM_READY");
+}
+
+void loop() {
+  if (Serial.available() > 0) {
+    char incomingByte = Serial.read();
+    
+    // Ignore line breaks
+    if (incomingByte == '\n' || incomingByte == '\r') return;
+
+    if (incomingByte == '1') {
+      digitalWrite(indicatorPin, HIGH);
+      Serial.println("STATE:HARDWARE_ACTIVE");
+    } 
+    else if (incomingByte == '0') {
+      digitalWrite(indicatorPin, LOW);
+      Serial.println("STATE:HARDWARE_IDLE");
+    }
+  }
+}
